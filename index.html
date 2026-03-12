@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Unit Converter App</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f0f0f0;
+      }
+      .container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      .input-group {
+        margin: 15px 0;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      button {
+        background-color: #4caf50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        width: 100%;
+      }
+      button:hover {
+        background-color: #45a049;
+      }
+      #result {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Unit Converter App</h1>
+      <div class="input-group">
+        <label for="inputValue">Enter Value:</label>
+        <input type="number" id="inputValue" placeholder="Enter a number" />
+      </div>
+      <div class="input-group">
+        <label for="fromUnit">From:</label>
+        <select id="fromUnit">
+          <option value="meters">Meters</option>
+          <option value="kilometers">Kilometers</option>
+          <option value="centimeters">Centimeters</option>
+          <option value="feet">Feet</option>
+          <option value="inches">Inches</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="toUnit">To:</label>
+        <select id="toUnit">
+          <option value="meters">Meters</option>
+          <option value="kilometers">Kilometers</option>
+          <option value="centimeters">Centimeters</option>
+          <option value="feet">Feet</option>
+          <option value="inches">Inches</option>
+        </select>
+      </div>
+      <button onclick="convert()">Convert</button>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      // Function to convert from meters to other units
+      function convertFromMeters(meters, toUnit) {
+        if (toUnit === "kilometers") {
+          return meters / 1000;
+        }
+        if (toUnit === "centimeters") {
+          return meters * 100;
+        }
+        if (toUnit === "feet") {
+          return meters * 3.28084;
+        }
+        if (toUnit === "inches") {
+          return meters * 39.3701;
+        }
+        return meters;
+      }
+
+      // Function to convert any unit to meters
+      function convertToMeters(value, fromUnit) {
+        if (fromUnit === "kilometers") {
+          return value * 1000;
+        }
+        if (fromUnit === "centimeters") {
+          return value / 100;
+        }
+        if (fromUnit === "feet") {
+          return value / 3.28084;
+        }
+        if (fromUnit === "inches") {
+          return value / 39.3701;
+        }
+        return value;
+      }
+
+      // Function to format the result
+      function formatResult(value) {
+        return Math.round(value * 1000) / 1000;
+      }
+
+      // Main conversion function
+      function convert() {
+        // Get input values
+        const inputValue = document.getElementById("inputValue").value;
+        const fromUnit = document.getElementById("fromUnit").value;
+        const toUnit = document.getElementById("toUnit").value;
+
+        // Check if input is valid
+        if (inputValue === "" || isNaN(inputValue)) {
+          document.getElementById("result").innerHTML =
+            "Please enter a valid number";
+          return;
+        }
+
+        // Convert input to meters first
+        const valueInMeters = convertToMeters(Number(inputValue), fromUnit);
+
+        // Convert from meters to target unit
+        const result = convertFromMeters(valueInMeters, toUnit);
+
+        // Display formatted result
+        document.getElementById("result").innerHTML =
+          formatResult(inputValue) +
+          " " +
+          fromUnit +
+          " = " +
+          formatResult(result) +
+          " " +
+          toUnit;
+      }
+    </script>
+  </body>
+</html>
